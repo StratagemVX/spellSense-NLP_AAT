@@ -194,7 +194,7 @@ Live `POST /api/correct` call on `http://127.0.0.1:8000/api/correct` with input:
 
 ### 3. Mobile Corrector Layout (`390px`)
 ![SpellSense Corrector Mobile 390px](docs/screenshots/corrector-mobile-390.png)
-*Mobile (`390×844`) capture of `/corrector` — note horizontal overflow (`scrollWidth: 707px`) on the method/action button rows.*
+*Mobile (`390×844`) capture of `/corrector` verified with `0` horizontal overflow (`scrollWidth: 390`).*
 
 ---
 
@@ -261,7 +261,7 @@ See [SpellSense_Deployment_Guide.pdf](SpellSense_Deployment_Guide.pdf) for deplo
 - `frontend`: `npm ci` and `npm run build` (`tsc && vite build`) — **Passed** (`dist/` built in `3.02s`).
 - `backend`: `python -m py_compile` on all `.py` files under `backend/app/` — **Passed** (`0` errors).
 - Live API (`/api/health` & `/api/correct`) in isolated Python venv — **Passed** (`82,834` SymSpell terms loaded; `SymSpell 0.699 ms` vs. `TextBlob 178.823 ms`, `255.8x` speedup).
-- Playwright browser check (`/`, `/corrector`) — **Passed** with `0` console errors; mobile `390px` on `/corrector` showed `scrollWidth: 707px` overflow.
+- Playwright browser check (`/`, `/corrector`) — **Passed** with `0` console errors and `0` horizontal overflow at `1440px` and `390px` (after fixing `CorrectorPage.tsx` flex wrapping and `min-w-0`).
 
 ---
 
@@ -300,7 +300,6 @@ Interactive viva Q&A cards are built into `/about` via `frontend/src/components/
 
 ## 26. Limitations, Residual Risks & Troubleshooting
 
-- **Mobile overflow on `/corrector`:** Measured `scrollWidth: 707px` at `390px` viewport width due to wide button/tab rows.
 - **Troubleshooting:** If the UI shows `API Offline`, verify `uvicorn app.main:app --port 8000` is running.
 
 ---
